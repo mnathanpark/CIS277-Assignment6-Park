@@ -174,10 +174,14 @@ Bucket 3 holds [10, 17, 24]. In erase, the loop scans that chain until chain[i].
 
 For a separate table with 7 slots and linear probing, insert keys 10, 17, 11, and 24 in that order. Draw slots 0–6. Delete 17 using a tombstone. Trace the slot numbers checked while looking up 24 and explain why lookup continues through the tombstone. This question is a written trace, not a second implementation.  
 Insertions: 10 goes to slot 3. 17 finds slot 3 full and goes to slot 4. 11 (home 4) finds slot 4 full and goes to slot 5. 24 (home 3) probes 3, 4, 5, all full, and lands in slot 6.
+
+
 | State | Slot 0 | Slot 1 | Slot 2 | Slot 3 | Slot 4 | Slot 5 | Slot 6 |
 |---|---|---|---|---|---|---|---|
 | After inserting 10, 17, 11, 24 | empty | empty | empty | 10 | 17 | 11 | 24 |
 | After deleting 17 (tombstone) | empty | empty | empty | 10 | tombstone | 11 | 24 |
+
+
 Looking up 24 checks slots 3, 4, 5, 6: slot 3 holds 10 (no match), slot 4 is a tombstone (keep going), slot 5 holds 11 (no match), and slot 6 holds 24 (found). Lookup continues through the tombstone because 24 was placed past slot 4 while it was occupied. If slot 4 were marked truly empty, the search would stop there and wrongly report 24 as missing.
 
 Compute the load factor after the four original insertions using alpha = entries / buckets. State the expected cost of put/find/erase with a well-distributed hash and controlled load factor, and the worst case when keys all collide. Explain how that applies to this fixed-capacity table as more entries are added. Include time bounds for size and bucketCount and O(n + m) table space, with n entries and m buckets.  
