@@ -136,6 +136,35 @@ Test 4: Key 0 and empty-string value
 
 Test 5 (own changed input): 1 bucket, every key collides  
 
+| Input / Check | Expected | Actual | Result |
+|---|---|---|---|
+| `RoomDictionary(1)` `bucketCount()` | 1 | 1 | PASS |
+| `put(1, "A")` | true | true | PASS |
+| `put(2, "B")` | true | true | PASS |
+| `put(3, "C")` | true | true | PASS |
+| size after three colliding inserts | 3 | 3 | PASS |
+| `erase(1)` (first in chain) | true | true | PASS |
+| `find(1)` | (no value) | (no value) | PASS |
+| `find(2)` remains | B | B | PASS |
+| `find(3)` remains | C | C | PASS |
+| size after erase | 2 | 2 | PASS |
+| `put(3, "C2")` updates | false | false | PASS |
+| `find(3)` after update | C2 | C2 | PASS |
+| size unchanged by update | 2 | 2 | PASS |
+| `put(1, "A2")` reinsert | true | true | PASS |
+| `find(1)` after reinsert | A2 | A2 | PASS |
+| size after reinsert | 3 | 3 | PASS |
+
+Test 6: Independent objects  
+
+| Input / Check | Expected | Actual | Result |
+|---|---|---|---|
+| `first.put(10, "Library")` | true | true | PASS |
+| `second.find(10)` | (no value) | (no value) | PASS |
+| `second.size()` | 0 | 0 | PASS |
+| `second.put(10, "Gym")` | true | true | PASS |
+| `first.find(10)` unchanged | Library | Library | PASS |
+
 ## Analysis Questions
 Which of the four classroom keys collide with 7 buckets? Show their hash calculations. Explain why that differs from inserting key 17 twice.  
 Keys 10, 17, and 24 collide in bucket 3, while 11 is alone in bucket 4 (10 % 7 = 3, 17 % 7 = 3, 24 % 7 = 3, 11 % 7 = 4). A collision means different keys share a bucket. Both entries are kept, so they coexist in the chain. Inserting 17 twice is a repeated key: put finds the existing 17 in the chain, replaces its value, returns false, and leaves the size unchanged.
